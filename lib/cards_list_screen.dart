@@ -3,6 +3,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import 'biz_card.dart';
+import 'card_screen.dart';
+import 'cards_db.dart';
 
 class CardsListScreen extends StatefulWidget {
   const CardsListScreen({super.key});
@@ -72,7 +74,7 @@ class _CardsListScreenState extends State<CardsListScreen> {
             // ===== Read: a live stream from Firestore =====
             child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
               // TODO 4: the cards, newest first, as a live stream
-              stream: null,
+              stream: CardsDb.cards.orderBy('createdAt', descending: true).snapshots(),
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
                   return Center(child: Text('Firestore: ${snapshot.error}'));
@@ -82,9 +84,11 @@ class _CardsListScreenState extends State<CardsListScreen> {
                 }
                 // TODO 5: turn every document in snapshot.data!.docs
                 //         into a BizCard
-                final cards = <BizCard>[];
+                final cards = [
+  for (final doc in snapshot.data!.docs) BizCard.fromDoc(doc),
+];
                 // TODO 6: how many cards? for example: '3 כרטיסים בענן'
-                final countText = '';
+                final countText = '${cards.length} כרטיסים בענן';
                 return Column(
                   children: [
                     Text(countText),
