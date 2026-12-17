@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 
 import 'biz_card.dart';
-import 'form_screen.dart';
 
 class CardScreen extends StatelessWidget {
   final BizCard card;

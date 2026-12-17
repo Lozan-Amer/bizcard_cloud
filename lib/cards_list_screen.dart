@@ -3,8 +3,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import 'biz_card.dart';
-import 'card_screen.dart';
-import 'cards_db.dart';
 
 class CardsListScreen extends StatefulWidget {
   const CardsListScreen({super.key});
