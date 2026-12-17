@@ -21,11 +21,11 @@ class CardScreen extends StatelessWidget {
             onPressed: () {
               // TODO 8: open FormScreen in edit mode for this card,
               Navigator.pushReplacement(
-  context,
-  MaterialPageRoute(
-    builder: (context) => FormScreen(editing: card),
-  ),
-);
+                context,
+                MaterialPageRoute(
+                  builder: (context) => FormScreen(editing: card),
+                ),
+              );
             },
           ),
         ],

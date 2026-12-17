@@ -33,7 +33,8 @@ class _FormScreenState extends State<FormScreen> {
       _name.text = widget.editing!.name;
       _job.text = widget.editing!.job;
       _phone.text = widget.editing!.phone;
-      _site.text = widget.editing!.site;    }
+      _site.text = widget.editing!.site;
+    }
   }
 
   // Saves the form: a new card (Create) or the same card (Update).
@@ -47,7 +48,7 @@ class _FormScreenState extends State<FormScreen> {
     );
     try {
       if (!_isEdit) {
-            // ===== Create =====
+        // ===== Create =====
         final data = card.toMap();
         data['createdAt'] = FieldValue.serverTimestamp();
         final doc = await CardsDb.cards.add(data);
@@ -57,14 +58,12 @@ class _FormScreenState extends State<FormScreen> {
         _clearForm();
         Navigator.push(
           context,
-          MaterialPageRoute(
-          builder: (context) => CardScreen(card: saved),
-          ),
+          MaterialPageRoute(builder: (context) => CardScreen(card: saved)),
         );
       } else {
         // ===== Update =====
         // TODO 10: update the document of widget.editing! with card.toMap(),
-                await CardsDb.cards.doc(widget.editing!.id).update(card.toMap());
+        await CardsDb.cards.doc(widget.editing!.id).update(card.toMap());
         if (!mounted) return;
         _showMessage('הכרטיס עודכן');
         Navigator.pop(context);
