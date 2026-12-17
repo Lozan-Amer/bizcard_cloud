@@ -37,10 +37,20 @@ class _CardsListScreenState extends State<CardsListScreen> {
     );
     if (yes != true) return;
     try {
-      // TODO 12: ...
+      // Keep the whole document (with createdAt), so "undo" can restore it.
+      final old = await CardsDb.cards.doc(card.id).get();
       await CardsDb.cards.doc(card.id).delete();
       if (!mounted) return;
-      _showMessage('נמחק');
+      ScaffoldMessenger.of(context).clearSnackBars();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('נמחק'),
+          action: SnackBarAction(
+            label: 'ביטול',
+            onPressed: () => CardsDb.cards.doc(card.id).set(old.data()!),
+          ),
+        ),
+      );
     } on FirebaseException catch (e) {
       if (!mounted) return;
       _showMessage('Firestore: ${e.code}');
@@ -90,7 +100,8 @@ class _CardsListScreenState extends State<CardsListScreen> {
                 final cards = [
                   for (final doc in snapshot.data!.docs) BizCard.fromDoc(doc),
                 ];
-if (cards.isEmpty) {                  return const Center(
+                if (cards.isEmpty) {
+                  return const Center(
                     child: Text('אין עדיין כרטיסים. צרו את הראשון!'),
                   );
                 }
